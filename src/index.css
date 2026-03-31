@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+* { box-sizing: border-box; }
+
+.font-nunito { font-family: 'Nunito', sans-serif; }
+.font-poppins { font-family: 'Poppins', sans-serif; }
+
+@keyframes bounceIn {
+  0%   { transform: scale(0.8); opacity: 0; }
+  70%  { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes slideUp {
+  0%   { transform: translateY(30px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+@keyframes fadeIn {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 20px rgba(255, 81, 47, 0.4); }
+  50%       { box-shadow: 0 0 40px rgba(255, 81, 47, 0.7); }
+}
+@keyframes shake {
+  0%, 100%  { transform: translateX(0); }
+  20%, 60%  { transform: translateX(-6px); }
+  40%, 80%  { transform: translateX(6px); }
+}
+
+.animate-bounce-in { animation: bounceIn 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+.animate-slide-up  { animation: slideUp 0.4s ease-out both; }
+.animate-fade-in   { animation: fadeIn 0.4s ease-out both; }
+.animate-pulse-glow{ animation: pulseGlow 2s infinite; }
+.animate-shake     { animation: shake 0.4s ease-in-out; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  background: #0f0c29;
+  background: linear-gradient(135deg, #111111 0%, #15151f 100%);
+  color: #f8fafc;
+}
+
+.bg-animated {
+  background: linear-gradient(135deg, #111111 0%, #1a1a24 50%, #15151f 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 10s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.card-shadow {
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 8px 20px rgba(255, 81, 47, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.05); /* very subtle white border to make it pop */
+}
+
+.btn-gradient {
+  background: linear-gradient(135deg, #ff512f, #f09819);
+  transition: all 0.2s ease;
+}
+.btn-gradient:hover {
+  background: linear-gradient(135deg, #ff6a4d, #f7b42c);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 81, 47, 0.4);
+}
+.btn-gradient:active { transform: translateY(0); }
+
+.option-btn {
+  transition: all 0.2s ease;
+  border: 2px solid #2a2a35;
+  background: #1e1e28;
+  color: #e2e8f0;
+}
+.option-btn:hover:not(:disabled) {
+  border-color: #ff512f;
+  background: linear-gradient(135deg, rgba(255,81,47,0.1), #1e1e28);
+  transform: translateX(4px);
+  box-shadow: 0 4px 15px rgba(255, 81, 47, 0.2);
+}
+
+.option-correct {
+  background: linear-gradient(135deg, rgba(40,167,69,0.2), #1e1e28) !important;
+  border-color: #28a745 !important;
+  color: #28a745 !important;
+}
+.option-wrong {
+  background: linear-gradient(135deg, rgba(220,53,69,0.2), #1e1e28) !important;
+  border-color: #dc3545 !important;
+  color: #dc3545 !important;
+}
+
+.progress-bar-fill {
+  background: linear-gradient(90deg, #ff512f, #f09819);
+  background-size: 200% 100%;
+  animation: progressGradient 2s linear infinite;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reward-card {
+  background: linear-gradient(135deg, #2c251d, #1f1b14);
+  border: 1px solid #ffb347;
+}
+
+.coin-icon { animation: coinBounce 1.5s ease-in-out infinite; }
+@keyframes coinBounce {
+  0%, 100% { transform: translateY(0) scale(1.0); }
+  50% { transform: translateY(-3px) scale(1.1); }
+}
+
+.stars-row span {
+  display: inline-block;
+  animation: starPop 0.4s ease both;
+}
+.stars-row span:nth-child(1) { animation-delay: 0.2s; }
+.stars-row span:nth-child(2) { animation-delay: 0.4s; }
+.stars-row span:nth-child(3) { animation-delay: 0.6s; }
+.stars-row span:nth-child(4) { animation-delay: 0.8s; }
+.stars-row span:nth-child(5) { animation-delay: 1.0s; }
+@keyframes starPop {
+  0% { transform: scale(0) rotate(-30deg); opacity: 0; }
+  70% { transform: scale(1.3) rotate(10deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.ad-placeholder {
+  background: repeating-linear-gradient(
+    45deg,
+    #1e1e28,
+    #1e1e28 10px,
+    #252530 10px,
+    #252530 20px
+  );
+  border: 1px dashed #475569;
+}
+
+.share-btn {
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  color: white;
+}
+.share-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
+.claim-btn {
+  background: linear-gradient(135deg, #1A1A24, #121216);
+  border: 2px solid #ff512f;
+  color: white;
+}
+.claim-btn:hover {
+  background: linear-gradient(135deg, #ff512f, #f09819);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 81, 47, 0.4);
+}
+
+@keyframes confetti {
+  0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+.confetti-piece {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  animation: confetti linear forwards;
+  z-index: 9999;
+}
+
+.number-counter {
+  font-family: 'Poppins', sans-serif;
+  font-size: 3rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ffca28, #ff512f);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
